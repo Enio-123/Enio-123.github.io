@@ -25,6 +25,17 @@ jobs:
         with:
           enablement: true
       - run: mkdir _site && cp index.html _site/
+      # O repositório do app da Rayo mudou de nome, e o endereço dele no GitHub Pages mudou junto.
+      # Uma cópia fica em /Rayo/: quem tem o link antigo ou o app instalado continua entrando.
+      - uses: actions/checkout@v4
+        with:
+          repository: Enio-123/HACKED-HACKED-3301
+          path: rayo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build -- --outDir ../_site/Rayo
+        working-directory: rayo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
